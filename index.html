@@ -93,6 +93,81 @@
       color: var(--ink-muted);
     }
 
+    /* Präambel / Prolog-Box */
+    .preamble-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 2rem 2.25rem 1.85rem;
+      margin: 0.75rem 0 0;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .preamble-box::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .preamble-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .preamble-kicker {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .preamble-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+    }
+
+    .preamble-body p {
+      font-size: 1.08rem;
+      color: var(--ink-main);
+      margin-bottom: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .preamble-body p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: var(--crimson);
+      float: left;
+      line-height: 0.85;
+      padding-top: 0.18rem;
+      padding-right: 0.45rem;
+    }
+
+    .preamble-cta {
+      margin-top: 1.25rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+      margin-bottom: 0 !important;
+    }
+
     /* Klassische Trennlinie mit Ornament */
     .divider {
       display: flex;
@@ -647,8 +722,9 @@
         padding: 1.5rem 1.25rem;
       }
       .lore-box,
-      .form-card {
-        padding: 1.25rem;
+      .form-card,
+      .preamble-box {
+        padding: 1.35rem 1.25rem;
       }
     }
 
@@ -709,10 +785,27 @@
 
     <!-- KOPFBEREICH -->
     <header class="chronicle-header">
-      <div class="header-kicker">Dungeons &amp; Dragons 5.5e · 2024 Regeln</div>
-      <h1>Charakter-Chronik</h1>
-      <p>Entwirf Herkunft, Berufung, Moral und Geschichte deines Charakters – ganz ohne Zahlen, Würfel oder Regelwerk.</p>
+      <div class="header-kicker">Dungeons &amp; Dragons</div>
+      <h1>Lost Mine of Phandelver</h1>
+      <!--<p>Entwirf Herkunft, Berufung, Moral und Geschichte deines Charakters – ganz ohne Zahlen, Würfel oder Regelwerk.</p>-->
     </header>
+
+    <!-- PRÄAMBEL / PROLOG -->
+    <section class="preamble-box editor-only" aria-labelledby="sec-preamble">
+      <div class="preamble-header">
+        <div class="preamble-kicker">Einführung</div>
+        <h2 class="preamble-title" id="sec-preamble">The Forgotten Realms</h2>
+      </div>
+      <div class="preamble-body">
+        <p>Unser Abenteuer findet in dem klassischen D&amp;D-Setting <em>The Forgotten Realms</em> statt.</p>
+        <p>Wir befinden uns auf dem Kontinent Faerûn an der Westküste, besser bekannt unter dem Namen Schwertküste. Hier befinden sich zahlreiche bekannte Städte wie beispielsweise Waterdeep, Baldur’s Gate und Neverwinter.</p>
+        <p>Ausgangspunkt unseres Abenteuers ist die Stadt Neverwinter, welche durch ihre Handwerkskunst in ganz Faerûn angesehen ist. Obwohl die Stadt im Norden von Faerûn liegt, sind die Winter hier mild, sodass die Sea of Swords dort nicht einfriert und Schiffe das ganze Jahr über im Hafen von Neverwinter anlegen können.</p>
+        <p>Den Großteil der Stadtbevölkerung machen Menschen und Elfen aus, aber auch Zwerge, Dragonborn, Orks und sogar Tieflinge sind keine Seltenheit in Neverwinter.</p>
+        <p class="preamble-cta">Erstelle dir nun einen eigenen Charakter.</p>
+      </div>
+    </section>
+
+    <div class="divider editor-only" aria-hidden="true"><span>✦</span></div>
 
     <!-- ABSCHNITT 1: IDENTITÄT -->
     <section class="section editor-only" aria-labelledby="sec-identity">
