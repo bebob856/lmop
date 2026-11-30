@@ -392,6 +392,84 @@
       font-weight: 600;
     }
 
+    /* Buchillustration in der Lore-Box (Spezies & Klasse) */
+    .lore-box-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.6rem;
+    }
+
+    .lore-box-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lore-artwork-wrap {
+      flex: 0 0 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lore-artwork-wrap.is-hidden {
+      display: none;
+    }
+
+    .lore-artwork-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .lore-artwork-btn:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 8px 16px rgba(44, 34, 27, 0.22));
+    }
+
+    .lore-artwork {
+      display: block;
+      width: 100%;
+      max-height: 310px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      filter: drop-shadow(0 4px 12px rgba(44, 34, 27, 0.16));
+    }
+
+    .lore-artwork-hint {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--ink-subtle);
+      text-align: center;
+    }
+
+    /* Zentriertes Vollbreiten-Layout für Spezies-Illustrationen */
+    .lore-box-layout--banner {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .lore-box-layout--banner .lore-artwork-wrap {
+      flex: none;
+      width: 100%;
+    }
+
+    .lore-box-layout--banner .lore-artwork {
+      width: 100%;
+      height: auto;
+      max-height: none;
+    }
+
+    .lore-box-layout--banner .lore-box-text {
+      width: 100%;
+    }
+
     /* 3x3 Gesinnungsraster */
     .alignment-grid {
       display: grid;
@@ -564,6 +642,122 @@
       font-size: 1rem;
     }
 
+    /* Kleine Porträts in der Pergament-Urkunde */
+    .cert-artworks {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin: 0 auto 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .cert-artworks.is-hidden {
+      display: none;
+    }
+
+    .cert-artwork-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      width: 135px;
+    }
+
+    .cert-artwork-card.is-hidden {
+      display: none;
+    }
+
+    .cert-artwork-img {
+      width: 100%;
+      max-height: 185px;
+      object-fit: contain;
+      cursor: zoom-in;
+      filter: drop-shadow(0 3px 8px rgba(44, 34, 27, 0.16));
+      transition: transform 0.2s ease;
+    }
+
+    .cert-artwork-img:hover {
+      transform: scale(1.03);
+    }
+
+    .cert-artwork-caption {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      text-align: center;
+    }
+
+    /* Schlichte Lightbox-Vollansicht */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 21, 16, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 400;
+      padding: 1.5rem;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+      animation: fadeSoft 0.2s ease;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 720px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.55));
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: #f5efe2;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -0.75rem;
+      right: -0.75rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--ink-main);
+      color: #fbf7ee;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--crimson);
+      transform: scale(1.06);
+    }
+
     /* Aktionsleiste unter dem Steckbrief */
     .actions-bar {
       display: flex;
@@ -726,6 +920,17 @@
       .preamble-box {
         padding: 1.35rem 1.25rem;
       }
+      .lore-box-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+      .lore-artwork-wrap {
+        flex: none;
+        width: min(220px, 72%);
+      }
+      .lore-box-layout--banner .lore-artwork-wrap {
+        width: 100%;
+      }
     }
 
     /* =====================================================================
@@ -749,6 +954,7 @@
       .actions-bar,
       .chronicle-footer,
       .modal-backdrop,
+      .lightbox-backdrop,
       .toast {
         display: none !important;
       }
@@ -776,6 +982,11 @@
       .cert-story-block {
         break-inside: avoid;
       }
+
+      .cert-artwork-img {
+        max-height: 140px !important;
+        filter: none !important;
+      }
     }
   </style>
 </head>
@@ -798,7 +1009,7 @@
       </div>
       <div class="preamble-body">
         <p>Unser Abenteuer findet in dem klassischen D&amp;D-Setting <em>The Forgotten Realms</em> statt.</p>
-        <p>Wir befinden uns auf dem Kontinent Faerûn an der Westküste, besser bekannt unter dem Namen Schwertküste. Hier befinden sich zahlreiche bekannte Städte wie beispielsweise Waterdeep, Baldur’s Gate und Neverwinter.</p>
+        <p>Wir befinden uns an der Westküste des Kontinents Faerûn, besser bekannt als die Schwertküste. Hier befinden sich zahlreiche namenhafte Städte wie beispielsweise Waterdeep, Baldur’s Gate und Neverwinter.</p>
         <p>Ausgangspunkt unseres Abenteuers ist die Stadt Neverwinter, welche durch ihre Handwerkskunst in ganz Faerûn angesehen ist. Obwohl die Stadt im Norden von Faerûn liegt, sind die Winter hier mild, sodass die Sea of Swords dort nicht einfriert und Schiffe das ganze Jahr über im Hafen von Neverwinter anlegen können.</p>
         <p>Den Großteil der Stadtbevölkerung machen Menschen und Elfen aus, aber auch Zwerge, Dragonborn, Orks und sogar Tieflinge sind keine Seltenheit in Neverwinter.</p>
         <p class="preamble-cta">Erstelle dir nun einen eigenen Charakter.</p>
@@ -958,7 +1169,56 @@
   <!-- Dezentes Feedback-Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Lightbox für vergrößerte Artwork-Ansicht -->
+  <div class="lightbox-backdrop" id="artworkLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Vollansicht schließen">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
   <script>
+    /* =====================================================================
+       BILD-KONFIGURATION (DIREKTE URLs ODER LOKALE DATEIEN)
+       ---------------------------------------------------------------------
+       Alle 10 Spezies und 12 Klassen nutzen die direkten Bild-URLs.
+       Fehlende oder nicht ladbare Bilder werden sauber ausgeblendet.
+       ===================================================================== */
+
+    const IMAGE_BASE_FOLDER = 'images/';
+    const DNDBEYOND_PHB_BASE = 'https://media.dndbeyond.com/compendium-images/phb/MKDHZ1nxSXDDLOw2/';
+
+    // Spezies-Bilder (alle 10 Spezies)
+    const SPECIES_IMAGES = {
+      aasimar: `${DNDBEYOND_PHB_BASE}05-018.aasimar.png`,
+      dragonborn: `${DNDBEYOND_PHB_BASE}05-019.dragonborn.png`,
+      dwarf: `${DNDBEYOND_PHB_BASE}05-020.dwarf.png`,
+      elf: `${DNDBEYOND_PHB_BASE}05-021.elf.png`,
+      gnome: `${DNDBEYOND_PHB_BASE}05-023.gnome.png`,
+      goliath: `${DNDBEYOND_PHB_BASE}05-024.goliath.png`,
+      halfling: `${DNDBEYOND_PHB_BASE}05-025.halfling.png`,
+      human: `${DNDBEYOND_PHB_BASE}05-026.human.png`,
+      orc: `${DNDBEYOND_PHB_BASE}05-027.orc.png`,
+      tiefling: `${DNDBEYOND_PHB_BASE}05-030.tiefling.png`
+    };
+
+    // Klassen-Bilder (alle 12 Klassen)
+    const CLASS_IMAGES = {
+      barbarian: `${DNDBEYOND_PHB_BASE}03-051.barbarian.png`,
+      bard: `${DNDBEYOND_PHB_BASE}03-020.bard.png`,
+      cleric: `${DNDBEYOND_PHB_BASE}03-026.cleric.png`,
+      druid: `${DNDBEYOND_PHB_BASE}03-032.druid.png`,
+      fighter: `${DNDBEYOND_PHB_BASE}03-039.fighter.png`,
+      monk: `${DNDBEYOND_PHB_BASE}03-045.monk.png`,
+      paladin: `${DNDBEYOND_PHB_BASE}04-001.paladin.png`,
+      ranger: `${DNDBEYOND_PHB_BASE}04-007.ranger.png`,
+      rogue: `${DNDBEYOND_PHB_BASE}04-013.rogue.png`,
+      sorcerer: `${DNDBEYOND_PHB_BASE}04-021.sorcerer.png`,
+      warlock: `${DNDBEYOND_PHB_BASE}04-028.warlock.png`,
+      wizard: `${DNDBEYOND_PHB_BASE}04-034.wizard.png`
+    };
+
     /* =====================================================================
        REINE LORE-DATENBANK (D&D 2024 FREE RULES / BASIC RULES – SINNGEMÄSS AUF DEUTSCH)
        ===================================================================== */
@@ -1437,28 +1697,74 @@
       return ok;
     }
 
+    /* Lightbox öffnen & schließen */
+    function openLightbox(src, caption) {
+      const box = document.getElementById('artworkLightbox');
+      const img = document.getElementById('lightboxImg');
+      const cap = document.getElementById('lightboxCaption');
+      img.referrerPolicy = 'no-referrer';
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption;
+      box.classList.add('open');
+    }
+
+    function closeLightbox() {
+      const box = document.getElementById('artworkLightbox');
+      box.classList.remove('open');
+    }
+
+    /* Bild laden: unterstützt sowohl direkte URLs (https://...) als auch lokale Dateien (images/ -> ./) */
+    function attachImageFallback(imgEl, containerEl, source, onFinalHide) {
+      if (!imgEl || !source) {
+        if (containerEl) containerEl.classList.add('is-hidden');
+        if (typeof onFinalHide === 'function') onFinalHide();
+        return;
+      }
+
+      imgEl.referrerPolicy = 'no-referrer';
+      const isExternalUrl = /^https?:\/\//i.test(source);
+
+      if (isExternalUrl) {
+        imgEl.addEventListener('error', () => {
+          if (containerEl) containerEl.classList.add('is-hidden');
+          if (typeof onFinalHide === 'function') onFinalHide();
+        });
+        imgEl.src = source;
+        return;
+      }
+
+      imgEl.dataset.fallbackStep = '0';
+      imgEl.addEventListener('error', () => {
+        const step = imgEl.dataset.fallbackStep;
+        if (step === '0') {
+          // Zweiter Versuch: direkt im Hauptverzeichnis neben index.html
+          imgEl.dataset.fallbackStep = '1';
+          imgEl.src = `./${source}`;
+        } else {
+          // Bild existiert nicht -> sauber und unsichtbar ausblenden
+          if (containerEl) containerEl.classList.add('is-hidden');
+          if (typeof onFinalHide === 'function') onFinalHide();
+        }
+      });
+
+      imgEl.src = `${IMAGE_BASE_FOLDER}${source}`;
+    }
+
     /* =====================================================================
        RENDER-FUNKTIONEN
        ===================================================================== */
 
     function renderInputs() {
-      const map = [
-        ['inputName', 'name'],
-        ['inputEpithet', 'epithet'],
-        ['inputAgePronouns', 'agePronouns'],
-        ['inputAppearance', 'appearance'],
-        ['inputBackstory', 'backstory'],
-        ['inputMotivation', 'motivation']
-      ];
-      map.forEach(([elId, key]) => {
-        const el = document.getElementById(elId);
-        if (el && document.activeElement !== el) {
-          el.value = state[key] || '';
-        }
-      });
+      document.getElementById('inputName').value = state.name || '';
+      document.getElementById('inputEpithet').value = state.epithet || '';
+      document.getElementById('inputAgePronouns').value = state.agePronouns || '';
+      document.getElementById('inputAppearance').value = state.appearance || '';
+      document.getElementById('inputBackstory').value = state.backstory || '';
+      document.getElementById('inputMotivation').value = state.motivation || '';
     }
 
-    function renderChoiceSection(items, currentId, gridId, loreId, onSelect) {
+    function renderChoiceSection(items, currentId, gridId, loreId, onSelect, imageMap, layoutMode = 'side') {
       const grid = document.getElementById(gridId);
       grid.innerHTML = items.map(item => `
         <button type="button" class="choice-btn ${item.id === currentId ? 'selected' : ''}" data-id="${item.id}">
@@ -1472,12 +1778,44 @@
 
       const current = findById(items, currentId);
       const loreBox = document.getElementById(loreId);
-      loreBox.innerHTML = `
-        <div class="lore-box-title">${escapeHtml(current.name)}</div>
-        <div class="lore-box-subtitle">${escapeHtml(current.tagline)}</div>
-        <p>${escapeHtml(current.lore)}</p>
-        <div class="lore-prompt"><strong>Impuls für dein Konzept:</strong> ${escapeHtml(current.prompt)}</div>
-      `;
+      const imageSource = imageMap ? imageMap[current.id] : null;
+      const layoutClass = layoutMode === 'banner' ? 'lore-box-layout lore-box-layout--banner' : 'lore-box-layout';
+
+      if (imageSource) {
+        loreBox.innerHTML = `
+          <div class="${layoutClass}">
+            <div class="lore-artwork-wrap" id="${loreId}-artWrap">
+              <button type="button" class="lore-artwork-btn" id="${loreId}-artBtn" aria-label="${escapeHtml(current.name)} vergrößern">
+                <img class="lore-artwork" id="${loreId}-artImg" alt="${escapeHtml(current.name)}" loading="lazy">
+              </button>
+              <span class="lore-artwork-hint">Zum Vergrößern anklicken</span>
+            </div>
+            <div class="lore-box-text">
+              <div class="lore-box-title">${escapeHtml(current.name)}</div>
+              <div class="lore-box-subtitle">${escapeHtml(current.tagline)}</div>
+              <p>${escapeHtml(current.lore)}</p>
+              <div class="lore-prompt"><strong>Impuls für dein Konzept:</strong> ${escapeHtml(current.prompt)}</div>
+            </div>
+          </div>
+        `;
+
+        const wrapEl = document.getElementById(`${loreId}-artWrap`);
+        const imgEl = document.getElementById(`${loreId}-artImg`);
+        const btnEl = document.getElementById(`${loreId}-artBtn`);
+        attachImageFallback(imgEl, wrapEl, imageSource);
+        btnEl.addEventListener('click', () => {
+          if (!wrapEl.classList.contains('is-hidden') && imgEl.src) {
+            openLightbox(imgEl.src, `${current.name} – ${current.tagline}`);
+          }
+        });
+      } else {
+        loreBox.innerHTML = `
+          <div class="lore-box-title">${escapeHtml(current.name)}</div>
+          <div class="lore-box-subtitle">${escapeHtml(current.tagline)}</div>
+          <p>${escapeHtml(current.lore)}</p>
+          <div class="lore-prompt"><strong>Impuls für dein Konzept:</strong> ${escapeHtml(current.prompt)}</div>
+        `;
+      }
     }
 
     function renderAlignment() {
@@ -1551,6 +1889,17 @@
           ${subParts.length ? `<div class="cert-epithet">${escapeHtml(subParts.join(' · '))}</div>` : ''}
         </div>
 
+        <div class="cert-artworks" id="certArtworks">
+          <figure class="cert-artwork-card" id="certSpeciesCard">
+            <img class="cert-artwork-img" id="certSpeciesImg" alt="${escapeHtml(sp.name)}" loading="lazy">
+            <figcaption class="cert-artwork-caption">${escapeHtml(sp.name)}</figcaption>
+          </figure>
+          <figure class="cert-artwork-card" id="certClassCard">
+            <img class="cert-artwork-img" id="certClassImg" alt="${escapeHtml(cls.name)}" loading="lazy">
+            <figcaption class="cert-artwork-caption">${escapeHtml(cls.name)}</figcaption>
+          </figure>
+        </div>
+
         <div class="cert-pillars">
           <div class="cert-pillar">
             <div class="cert-pillar-label">Spezies</div>
@@ -1579,6 +1928,33 @@
           : '<p class="cert-empty-note">Ergänze oben nach Wunsch Aussehen, Hintergrundgeschichte oder Motivation, um deine Urkunde zu vervollständigen.</p>'
         }
       `;
+
+      // Porträts in der Urkunde mit Fallback laden & Container ausblenden, falls keines existiert
+      const artworksRow = document.getElementById('certArtworks');
+      const spCard = document.getElementById('certSpeciesCard');
+      const spImg = document.getElementById('certSpeciesImg');
+      const clsCard = document.getElementById('certClassCard');
+      const clsImg = document.getElementById('certClassImg');
+
+      const checkHideRow = () => {
+        if (spCard.classList.contains('is-hidden') && clsCard.classList.contains('is-hidden')) {
+          artworksRow.classList.add('is-hidden');
+        }
+      };
+
+      attachImageFallback(spImg, spCard, SPECIES_IMAGES[sp.id], checkHideRow);
+      attachImageFallback(clsImg, clsCard, CLASS_IMAGES[cls.id], checkHideRow);
+
+      spImg.addEventListener('click', () => {
+        if (!spCard.classList.contains('is-hidden') && spImg.src) {
+          openLightbox(spImg.src, `${sp.name} – ${sp.tagline}`);
+        }
+      });
+      clsImg.addEventListener('click', () => {
+        if (!clsCard.classList.contains('is-hidden') && clsImg.src) {
+          openLightbox(clsImg.src, `${cls.name} – ${cls.tagline}`);
+        }
+      });
     }
 
     function renderAll() {
@@ -1586,7 +1962,7 @@
       renderChoiceSection(SPECIES, state.species, 'speciesGrid', 'speciesLore', (id) => {
         state.species = id;
         renderAll();
-      });
+      }, SPECIES_IMAGES, 'banner');
       renderChoiceSection(BACKGROUNDS, state.background, 'backgroundGrid', 'backgroundLore', (id) => {
         state.background = id;
         renderAll();
@@ -1594,7 +1970,7 @@
       renderChoiceSection(CLASSES, state.charClass, 'classGrid', 'classLore', (id) => {
         state.charClass = id;
         renderAll();
-      });
+      }, CLASS_IMAGES, 'side');
       renderAlignment();
       renderCertificate();
       safeSaveState();
@@ -1747,6 +2123,18 @@
         renderAll();
         resetModal.classList.remove('open');
         showToast('Eine neue Chronik wurde begonnen.');
+      });
+
+      // Lightbox schließen (Button, Klick auf Hintergrund oder Escape-Taste)
+      const lightbox = document.getElementById('artworkLightbox');
+      document.getElementById('btnCloseLightbox').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
       });
     }
 
