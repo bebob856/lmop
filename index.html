@@ -642,54 +642,6 @@
       font-size: 1rem;
     }
 
-    /* Kleine Porträts in der Pergament-Urkunde */
-    .cert-artworks {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 1.5rem;
-      margin: 0 auto 1.6rem;
-      flex-wrap: wrap;
-    }
-
-    .cert-artworks.is-hidden {
-      display: none;
-    }
-
-    .cert-artwork-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.3rem;
-      width: 135px;
-    }
-
-    .cert-artwork-card.is-hidden {
-      display: none;
-    }
-
-    .cert-artwork-img {
-      width: 100%;
-      max-height: 185px;
-      object-fit: contain;
-      cursor: zoom-in;
-      filter: drop-shadow(0 3px 8px rgba(44, 34, 27, 0.16));
-      transition: transform 0.2s ease;
-    }
-
-    .cert-artwork-img:hover {
-      transform: scale(1.03);
-    }
-
-    .cert-artwork-caption {
-      font-family: var(--font-display);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-subtle);
-      text-align: center;
-    }
-
     /* Schlichte Lightbox-Vollansicht */
     .lightbox-backdrop {
       position: fixed;
@@ -923,12 +875,18 @@
       .lore-box-layout {
         flex-direction: column;
         align-items: center;
+        gap: 1.25rem;
       }
       .lore-artwork-wrap {
         flex: none;
-        width: min(220px, 72%);
+        width: 100%;
       }
-      .lore-box-layout--banner .lore-artwork-wrap {
+      .lore-artwork {
+        width: 100%;
+        height: auto;
+        max-height: none;
+      }
+      .lore-box-text {
         width: 100%;
       }
     }
@@ -982,11 +940,6 @@
       .cert-story-block {
         break-inside: avoid;
       }
-
-      .cert-artwork-img {
-        max-height: 140px !important;
-        filter: none !important;
-      }
     }
   </style>
 </head>
@@ -1009,7 +962,7 @@
       </div>
       <div class="preamble-body">
         <p>Unser Abenteuer findet in dem klassischen D&amp;D-Setting <em>The Forgotten Realms</em> statt.</p>
-        <p>Wir befinden uns an der Westküste des Kontinents Faerûn, besser bekannt als die Schwertküste. Hier befinden sich zahlreiche namenhafte Städte wie beispielsweise Waterdeep, Baldur’s Gate und Neverwinter.</p>
+        <p>Wir befinden uns an der Westküste des Kontinenten Faerûn, besser bekannt unter als die Schwertküste. Hier befinden sich zahlreiche namenhafte Städte wie Waterdeep, Baldur’s Gate und Neverwinter.</p>
         <p>Ausgangspunkt unseres Abenteuers ist die Stadt Neverwinter, welche durch ihre Handwerkskunst in ganz Faerûn angesehen ist. Obwohl die Stadt im Norden von Faerûn liegt, sind die Winter hier mild, sodass die Sea of Swords dort nicht einfriert und Schiffe das ganze Jahr über im Hafen von Neverwinter anlegen können.</p>
         <p>Den Großteil der Stadtbevölkerung machen Menschen und Elfen aus, aber auch Zwerge, Dragonborn, Orks und sogar Tieflinge sind keine Seltenheit in Neverwinter.</p>
         <p class="preamble-cta">Erstelle dir nun einen eigenen Charakter.</p>
@@ -1889,17 +1842,6 @@
           ${subParts.length ? `<div class="cert-epithet">${escapeHtml(subParts.join(' · '))}</div>` : ''}
         </div>
 
-        <div class="cert-artworks" id="certArtworks">
-          <figure class="cert-artwork-card" id="certSpeciesCard">
-            <img class="cert-artwork-img" id="certSpeciesImg" alt="${escapeHtml(sp.name)}" loading="lazy">
-            <figcaption class="cert-artwork-caption">${escapeHtml(sp.name)}</figcaption>
-          </figure>
-          <figure class="cert-artwork-card" id="certClassCard">
-            <img class="cert-artwork-img" id="certClassImg" alt="${escapeHtml(cls.name)}" loading="lazy">
-            <figcaption class="cert-artwork-caption">${escapeHtml(cls.name)}</figcaption>
-          </figure>
-        </div>
-
         <div class="cert-pillars">
           <div class="cert-pillar">
             <div class="cert-pillar-label">Spezies</div>
@@ -1928,33 +1870,6 @@
           : '<p class="cert-empty-note">Ergänze oben nach Wunsch Aussehen, Hintergrundgeschichte oder Motivation, um deine Urkunde zu vervollständigen.</p>'
         }
       `;
-
-      // Porträts in der Urkunde mit Fallback laden & Container ausblenden, falls keines existiert
-      const artworksRow = document.getElementById('certArtworks');
-      const spCard = document.getElementById('certSpeciesCard');
-      const spImg = document.getElementById('certSpeciesImg');
-      const clsCard = document.getElementById('certClassCard');
-      const clsImg = document.getElementById('certClassImg');
-
-      const checkHideRow = () => {
-        if (spCard.classList.contains('is-hidden') && clsCard.classList.contains('is-hidden')) {
-          artworksRow.classList.add('is-hidden');
-        }
-      };
-
-      attachImageFallback(spImg, spCard, SPECIES_IMAGES[sp.id], checkHideRow);
-      attachImageFallback(clsImg, clsCard, CLASS_IMAGES[cls.id], checkHideRow);
-
-      spImg.addEventListener('click', () => {
-        if (!spCard.classList.contains('is-hidden') && spImg.src) {
-          openLightbox(spImg.src, `${sp.name} – ${sp.tagline}`);
-        }
-      });
-      clsImg.addEventListener('click', () => {
-        if (!clsCard.classList.contains('is-hidden') && clsImg.src) {
-          openLightbox(clsImg.src, `${cls.name} – ${cls.tagline}`);
-        }
-      });
     }
 
     function renderAll() {
