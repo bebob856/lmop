@@ -28,7 +28,7 @@
       --radius-sm: 6px;
       --radius-md: 10px;
       --shadow-paper: 0 4px 18px rgba(44, 34, 27, 0.06);
-      --font-title: 'Rakkas', 'Cinzel', Georgia, 'Times New Roman', serif;
+      --font-title: 'Rakkas', Georgia, 'Times New Roman', serif;
       --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
       --font-body: 'EB Garamond', Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
     }
@@ -77,9 +77,10 @@
       margin-bottom: 0.5rem;
     }
 
+    /* RAKKAS #1: Nur Hauptüberschrift "Lost Mine of Phandelver" */
     .chronicle-header h1 {
       font-family: var(--font-title);
-      font-size: clamp(2.35rem, 5.2vw, 3.45rem);
+      font-size: clamp(2.45rem, 5.4vw, 3.55rem);
       font-weight: 400;
       color: var(--crimson);
       letter-spacing: 0.02em;
@@ -194,7 +195,7 @@
       line-height: 1;
     }
 
-    /* Abschnitte */
+    /* Abschnitte & Kapitelüberschriften (Cinzel) */
     .section {
       margin-bottom: 1rem;
     }
@@ -339,12 +340,6 @@
       outline: 2px solid var(--gold);
       outline-offset: 2px;
       box-shadow: 0 0 0 4px var(--gold-soft);
-    }
-
-    .choice-btn:hover {
-      border-color: var(--gold);
-      background: var(--bg-card-active);
-      color: var(--crimson);
     }
 
     .choice-btn.selected {
@@ -583,12 +578,14 @@
       margin-bottom: 0.35rem;
     }
 
+    /* RAKKAS #2: Nur der Charaktername im Steckbrief */
     .cert-name {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
-      font-weight: 700;
+      font-family: var(--font-title);
+      font-size: clamp(1.9rem, 3.8vw, 2.55rem);
+      font-weight: 400;
       color: var(--crimson);
-      line-height: 1.2;
+      line-height: 1.18;
+      letter-spacing: 0.02em;
     }
 
     .cert-epithet {
@@ -975,7 +972,6 @@
     <header class="chronicle-header">
       <div class="header-kicker">Dungeons &amp; Dragons</div>
       <h1>Lost Mine of Phandelver</h1>
-      <!--<p>Entwirf Herkunft, Berufung, Moral und Geschichte deines Charakters – ganz ohne Zahlen, Würfel oder Regelwerk.</p>-->
     </header>
 
     <!-- PRÄAMBEL / PROLOG -->
@@ -986,7 +982,7 @@
       </div>
       <div class="preamble-body">
         <p>Unser Abenteuer findet in dem klassischen D&amp;D-Setting <em>The Forgotten Realms</em> statt.</p>
-        <p>Wir befinden uns an der Westküste des Kontinenten Faerûn, besser bekannt unter als die Schwertküste. Hier befinden sich zahlreiche namenhafte Städte wie Waterdeep, Baldur’s Gate und Neverwinter.</p>
+        <p>Wir befinden uns an der Westküste des Kontinents Faerûn, besser bekannt als die Schwertküste. Hier befinden sich zahlreiche namhafte Städte wie Waterdeep, Baldur’s Gate und Neverwinter.</p>
         <p>Ausgangspunkt unseres Abenteuers ist die Stadt Neverwinter, welche durch ihre Handwerkskunst in ganz Faerûn angesehen ist. Obwohl die Stadt im nördlichen Teil von Faerûn liegt, bleibt Stadt von kalten Wintern verschont, weshalb die Schwertküste dort nicht zufriert und das ganze Jahr über Schiffe im Hafen von Neverwinter anlegen können.</p>
         <p>Den Großteil der Stadtbevölkerung machen Menschen und Elfen aus, aber auch Zwerge, Dragonborn, Orks und sogar Tieflinge sind keine Seltenheit in Neverwinter.</p>
         <p class="preamble-cta">Erstelle dir nun einen eigenen Charakter.</p>
@@ -1158,9 +1154,6 @@
   <script>
     /* =====================================================================
        BILD-KONFIGURATION (DIREKTE URLs ODER LOKALE DATEIEN)
-       ---------------------------------------------------------------------
-       Alle 10 Spezies und 12 Klassen nutzen die direkten Bild-URLs.
-       Fehlende oder nicht ladbare Bilder werden sauber ausgeblendet.
        ===================================================================== */
 
     const IMAGE_BASE_FOLDER = 'images/';
@@ -1606,7 +1599,6 @@
         if (!raw) return createDefaultState();
         return sanitizeState(JSON.parse(raw));
       } catch (err) {
-        // In strengen iframes (z. B. Google Sites) kann localStorage blockiert sein
         return createDefaultState();
       }
     }
@@ -1615,7 +1607,7 @@
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        // Still und fehlerfrei ignorieren, falls Speicher im iframe gesperrt ist
+        // Ignorieren, falls Speicher gesperrt ist
       }
     }
 
@@ -1653,7 +1645,6 @@
       showToast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
-    /* Zuverlässiges Kopieren in die Zwischenablage (auch in iframes wie Google Sites) */
     function copyTextToClipboard(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1674,7 +1665,6 @@
       return ok;
     }
 
-    /* Lightbox öffnen & schließen */
     function openLightbox(src, caption) {
       const box = document.getElementById('artworkLightbox');
       const img = document.getElementById('lightboxImg');
@@ -1691,7 +1681,6 @@
       box.classList.remove('open');
     }
 
-    /* Bild laden: unterstützt sowohl direkte URLs (https://...) als auch lokale Dateien (images/ -> ./) */
     function attachImageFallback(imgEl, containerEl, source, onFinalHide) {
       if (!imgEl || !source) {
         if (containerEl) containerEl.classList.add('is-hidden');
@@ -1715,11 +1704,9 @@
       imgEl.addEventListener('error', () => {
         const step = imgEl.dataset.fallbackStep;
         if (step === '0') {
-          // Zweiter Versuch: direkt im Hauptverzeichnis neben index.html
           imgEl.dataset.fallbackStep = '1';
           imgEl.src = `./${source}`;
         } else {
-          // Bild existiert nicht -> sauber und unsichtbar ausblenden
           if (containerEl) containerEl.classList.add('is-hidden');
           if (typeof onFinalHide === 'function') onFinalHide();
         }
@@ -1977,7 +1964,6 @@
         });
       });
 
-      // Für Spielleiter kopieren
       document.getElementById('btnCopySummary').addEventListener('click', () => {
         const text = buildPlainTextSummary();
         if (copyTextToClipboard(text)) {
@@ -1987,12 +1973,10 @@
         }
       });
 
-      // Drucken / PDF
       document.getElementById('btnPrint').addEventListener('click', () => {
         window.print();
       });
 
-      // JSON Exportieren
       document.getElementById('btnExportJson').addEventListener('click', () => {
         try {
           const payload = {
@@ -2020,7 +2004,6 @@
         }
       });
 
-      // JSON Importieren
       const fileInput = document.getElementById('fileImportInput');
       document.getElementById('btnImportJson').addEventListener('click', () => {
         fileInput.value = '';
@@ -2046,7 +2029,6 @@
         reader.readAsText(file);
       });
 
-      // Neu beginnen Modal
       const resetModal = document.getElementById('resetModal');
       document.getElementById('btnReset').addEventListener('click', () => {
         resetModal.classList.add('open');
@@ -2064,7 +2046,6 @@
         showToast('Eine neue Chronik wurde begonnen.');
       });
 
-      // Lightbox schließen (Button, Klick auf Hintergrund oder Escape-Taste)
       const lightbox = document.getElementById('artworkLightbox');
       document.getElementById('btnCloseLightbox').addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => {
@@ -2077,7 +2058,6 @@
       });
     }
 
-    // Start
     bindEvents();
     renderAll();
   </script>
